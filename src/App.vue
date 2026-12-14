@@ -22,6 +22,7 @@
         </RouterLink>
 
         <div class="header-actions">
+          <RouterLink class="header-link" to="/ueber-uns">Über uns</RouterLink>
           <RouterLink class="header-link" to="/veranstaltungen">Gottesdienste</RouterLink>
           <RouterLink class="header-link" to="/kontakt">Kontakt</RouterLink>
 
@@ -66,9 +67,10 @@
         <div class="menu-body">
           <nav class="menu-main" aria-label="Seiten">
             <RouterLink to="/" @click="closeMenu"><small>01</small> Startseite</RouterLink>
-            <RouterLink to="/veranstaltungen" @click="closeMenu"><small>02</small> Gottesdienste &amp; Termine</RouterLink>
-            <RouterLink to="/galerie" @click="closeMenu"><small>03</small> Galerie</RouterLink>
-            <RouterLink to="/kontakt" @click="closeMenu"><small>04</small> Kontakt</RouterLink>
+            <RouterLink to="/ueber-uns" @click="closeMenu"><small>02</small> Über uns</RouterLink>
+            <RouterLink to="/veranstaltungen" @click="closeMenu"><small>03</small> Gottesdienste &amp; Termine</RouterLink>
+            <RouterLink to="/galerie" @click="closeMenu"><small>04</small> Galerie</RouterLink>
+            <RouterLink to="/kontakt" @click="closeMenu"><small>05</small> Kontakt</RouterLink>
           </nav>
 
           <aside class="menu-side">
@@ -112,6 +114,7 @@
         <div class="footer-links">
           <h3>Entdecken</h3>
           <RouterLink to="/">Startseite</RouterLink>
+          <RouterLink to="/ueber-uns">Über uns</RouterLink>
           <RouterLink to="/veranstaltungen">Gottesdienste &amp; Termine</RouterLink>
           <RouterLink to="/galerie">Galerie</RouterLink>
           <RouterLink to="/kontakt">Kontakt</RouterLink>

@@ -4,11 +4,13 @@ import GalleryView from './views/GalleryView.vue'
 import EventsView from './views/EventsView.vue'
 import ContactView from './views/ContactView.vue'
 import AdminView from './views/AdminView.vue'
+import AboutView from './views/AboutView.vue'
 const router = createRouter({
   history: createWebHistory(),
-  scrollBehavior: () => ({ top: 0 }),
+  scrollBehavior: (to) => (to.hash ? { el: to.hash, top: 90, behavior: 'smooth' } : { top: 0 }),
   routes: [
     { path: '/', component: HomeView, meta: { title: 'Startseite' } },
+    { path: '/ueber-uns', component: AboutView, meta: { title: 'Über uns' } },
     { path: '/galerie', component: GalleryView, meta: { title: 'Galerie' } },
     { path: '/veranstaltungen', component: EventsView, meta: { title: 'Veranstaltungen' } },
     { path: '/kontakt', component: ContactView, meta: { title: 'Kontakt' } },
