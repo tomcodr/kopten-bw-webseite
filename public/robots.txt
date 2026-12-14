@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin
+Disallow: /formular-senden.php
+
+Sitemap: https://kopten-bw.de/sitemap.xml

@@ -3,7 +3,9 @@
   RewriteEngine On
   RewriteBase /
 
-  # Immer HTTPS
+  # Immer https://kopten-bw.de (ohne www) – eine Adresse für Google
+  RewriteCond %{HTTP_HOST} ^www\.kopten-bw\.de$ [NC]
+  RewriteRule ^ https://kopten-bw.de%{REQUEST_URI} [L,R=301]
   RewriteCond %{HTTPS} off
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
