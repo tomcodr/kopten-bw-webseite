@@ -69,7 +69,7 @@
           <article v-for="(c, i) in churches" :key="c.city" class="church-card reveal">
             <div class="church-visual">
               <span class="church-num">0{{ i + 1 }}</span>
-              <IconImage :src="c.icon" :title="`Ikone · ${c.saint}`" ratio="3 / 5" size="800 × 1400 px" />
+              <IconImage :src="c.icon" :title="`Ikone · ${c.saint}`" ratio="3 / 5" />
             </div>
             <div class="church-body">
               <span class="church-name">Koptisch-Orthodoxe Gemeinde</span>
@@ -146,15 +146,15 @@
         </div>
         <div class="preview-grid reveal">
           <RouterLink class="preview-photo photo-one" to="/galerie">
-            <IconImage src="/images/churches/st-georg-interior.jpg" title="Kircheninnenraum" ratio="4 / 3" size="1600 × 1200 px" />
+            <IconImage src="/images/churches/st-georg-interior.jpg" title="Kircheninnenraum" ratio="4 / 3" />
             <span>Unsere Kirchen</span>
           </RouterLink>
           <RouterLink class="preview-photo photo-two" to="/galerie">
-            <IconImage src="/images/hero/hero-gemeinde.jpg" title="Altarraum" ratio="4 / 3" size="1600 × 1200 px" />
+            <IconImage src="/images/hero/hero-gemeinde.jpg" title="Altarraum" ratio="4 / 3" />
             <span>Glaube &amp; Tradition</span>
           </RouterLink>
           <RouterLink class="preview-photo photo-three" to="/galerie">
-            <IconImage src="/images/gallery/gemeindefest.jpg" title="Gemeindefest" ratio="4 / 3" size="1600 × 1200 px" />
+            <IconImage src="/images/gallery/gemeindefest.jpg" title="Gemeindefest" ratio="4 / 3" />
             <span>Gemeinschaft erleben</span>
           </RouterLink>
         </div>

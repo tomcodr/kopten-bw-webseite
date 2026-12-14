@@ -348,7 +348,6 @@ h2 em, h1 em { font-style: italic; font-weight: 400; color: var(--gold-dark); }
 .page-hero h1 em { color: var(--gold-light); }
 .page-hero p { max-width: 640px; margin: 0 auto; font-size: 18px; line-height: 1.8; color: rgba(255, 255, 255, .85); }
 .page-hero .eyebrow::after { content: ""; width: 34px; height: 1px; background: currentColor; opacity: .7; }
-.image-note { display: inline-block; margin-top: 18px; padding: 8px 14px; border: 1px dashed var(--gold-light); font-size: 12px; color: var(--gold-light); }
 
 /* ---------- Veranstaltungen ---------- */
 .event-list { border-top: 2px solid var(--maroon); }
@@ -391,8 +390,6 @@ h2 em, h1 em { font-style: italic; font-weight: 400; color: var(--gold-dark); }
 }
 .placeholder-cross { font-size: 34px; color: var(--maroon); }
 .icon-placeholder strong { font: 500 16px var(--serif); }
-.icon-placeholder code { font-size: 10px; word-break: break-all; opacity: .7; }
-.icon-placeholder small { font-size: 11px; opacity: .75; }
 
 /* ---------- Galerie ---------- */
 .notice { padding: 16px 20px; margin-bottom: 24px; background: var(--sand); border-left: 4px solid var(--gold); font-size: 14px; color: var(--muted); }

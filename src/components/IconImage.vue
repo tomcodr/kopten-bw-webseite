@@ -1,6 +1,6 @@
 <script setup>
 import { ref, watch } from 'vue'
-const props = defineProps({ src: { type: String, required: true }, title: { type: String, required: true }, ratio: { type: String, default: '3 / 4' }, size: { type: String, default: '900 × 1200 px' } })
+const props = defineProps({ src: { type: String, required: true }, title: { type: String, required: true }, ratio: { type: String, default: '3 / 4' } })
 const failed = ref(false)
 watch(() => props.src, () => { failed.value = false })
 </script>
@@ -9,7 +9,6 @@ watch(() => props.src, () => { failed.value = false })
     <img v-if="!failed" :src="src" :alt="title" loading="lazy" @error="failed = true" />
     <div v-if="failed" class="icon-placeholder">
       <span class="placeholder-cross">✝</span><strong>{{ title }}</strong>
-      <code>{{ src }}</code><small>{{ size }} · Ratio {{ ratio }}</small>
     </div>
   </div>
 </template>
