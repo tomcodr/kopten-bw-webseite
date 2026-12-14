@@ -1,5 +1,6 @@
 <template>
   <section class="page-hero"><div class="wrap"><span class="eyebrow light">GEMEINSAM FEIERN & BETEN</span><h1>Gottesdienste & <em>Kirchenjahr</em></h1><p>Gottesdienstzeiten unserer Gemeinden und eine Auswahl wichtiger koptischer Festtage.</p></div></section>
+  <EventAnnouncement />
   <section class="wrap section reveal"><div class="section-heading"><div><span class="eyebrow">REGELMÄSSIGE GOTTESDIENSTE</span><h2>Unsere <em>Gemeinden</em></h2></div></div>
     <div class="event-list"><article v-for="e in events" :key="e.city" class="event-row"><div class="event-symbol">✦</div><div class="event-main"><h3>{{e.city}}</h3><p>{{e.church}}</p><span>{{e.address}}</span></div><div class="event-time"><b>{{e.day}}</b><span>{{e.time}}</span></div><a class="text-link" target="_blank" rel="noreferrer" :href="e.map">Route ↗</a></article></div>
   </section>
@@ -11,6 +12,7 @@
 </template>
 <script setup>
 import IconImage from '../components/IconImage.vue'
+import EventAnnouncement from '../components/EventAnnouncement.vue'
 import { useScrollReveal } from '../composables/useScrollReveal'
 useScrollReveal()
 const events=[

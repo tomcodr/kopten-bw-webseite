@@ -10,6 +10,7 @@
 
       <div class="wrap hero-grid">
         <div class="hero-text">
+          <a v-if="eventVisible" class="event-pill" href="#einladung"><b>{{ currentEvent.weekday.slice(0, 2) }}, {{ currentEvent.day }}. {{ currentEvent.month }}</b> {{ currentEvent.short }} →</a>
           <span class="eyebrow light">Herzlich willkommen</span>
           <h1>Koptisch-Orthodoxe Kirche in <em>Baden-Württemberg</em></h1>
           <p class="hero-lead">
@@ -33,6 +34,9 @@
       </div>
     </section>
 
+    <!-- AKTUELLE EINLADUNG (blendet sich nach dem Termin aus) -->
+    <EventAnnouncement />
+
     <!-- GEMEINDEN mit Gottesdienstzeiten und Adresse -->
     <section id="gemeinden" class="churches-section">
       <div class="wrap section">
@@ -41,7 +45,7 @@
             <span class="eyebrow">Unsere Gemeinden</span>
             <h2>Drei Orte, <em>ein Glaube</em></h2>
           </div>
-          <p class="muted">Jede Gemeinde ist einem Heiligen anvertraut. Die Liturgie beginnt jeweils um 09:30 Uhr.</p>
+          <p class="muted">Die Göttliche Liturgie beginnt jeweils um 09:30 Uhr.</p>
         </div>
         <div class="church-grid">
           <article v-for="(c, i) in churches" :key="c.city" class="church-card reveal">
@@ -114,6 +118,8 @@
 <script setup>
 import { computed } from 'vue'
 import IconImage from '../components/IconImage.vue'
+import EventAnnouncement from '../components/EventAnnouncement.vue'
+import { currentEvent, eventVisible } from '../currentEvent'
 import { useScrollReveal } from '../composables/useScrollReveal'
 useScrollReveal()
 

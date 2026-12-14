@@ -402,6 +402,36 @@ h2 em, h1 em { font-style: italic; font-weight: 400; color: inherit; }
 .delete-btn { border: 0; background: #f7e4e0; color: #943e32; padding: 8px 12px; border-radius: 999px; cursor: pointer; font-size: 12px; font-weight: 700; }
 .delete-btn:hover { background: #943e32; color: #fff; }
 
+/* ---------- Aktuelle Einladung ---------- */
+.event-pill { display: flex; width: fit-content; align-items: center; gap: 10px; margin-bottom: 22px; padding: 8px 16px; border-radius: 999px; background: var(--gold); color: var(--maroon-deep); font-size: 15px; transition: background-color .2s; }
+.event-pill:hover { background: var(--gold-light); }
+.event-pill b { font-weight: 600; white-space: nowrap; }
+.event-highlight { background: var(--sand) var(--pattern); padding: 64px 0; scroll-margin-top: 78px; }
+.event-card { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 4px; padding: 32px; box-shadow: 0 22px 44px rgba(104, 14, 25, .1); }
+.event-flyer { position: relative; display: block; border-radius: 4px; overflow: hidden; box-shadow: 0 14px 30px rgba(0, 0, 0, .18); }
+.event-flyer img { display: block; width: 100%; height: auto; transition: transform .6s; }
+.event-flyer:hover img { transform: scale(1.03); }
+.event-flyer span { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px; text-align: center; font-size: 14px; color: #fff; background: rgba(61, 8, 16, .82); }
+.event-content h2 { font-size: var(--fs-h2); line-height: 1.15; color: var(--maroon); margin: 0 0 20px; }
+.event-when { display: grid; grid-template-columns: 62px 1fr; gap: 16px; align-items: center; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.event-when b { display: block; color: var(--maroon); font-weight: 600; }
+.event-when span { display: block; font-size: 15px; color: var(--muted); }
+.event-items { margin: 20px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+.event-items li { position: relative; padding-left: 22px; }
+.event-items li::before { content: "✠"; position: absolute; left: 0; color: var(--gold-dark); }
+.event-welcome { margin: 20px 0 0; font: italic 400 22px var(--serif); color: var(--maroon); }
+.event-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 22px; }
+@media (max-width: 1000px) {
+  .event-card { grid-template-columns: 220px 1fr; gap: 32px; }
+  .event-items { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .event-highlight { padding: 40px 0; }
+  .event-card { grid-template-columns: 1fr; padding: 22px; gap: 24px; }
+  .event-flyer { max-width: 230px; margin: 0 auto; }
+  .event-pill { font-size: 14px; padding: 7px 14px; gap: 8px; }
+}
+
 /* ---------- Über uns ---------- */
 .about { max-width: 980px; }
 .about-toc { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 56px; }
