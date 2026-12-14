@@ -1,0 +1,22 @@
+# IONOS / Apache: alle Unterseiten (z. B. /ueber-uns) an die Vue-App weiterleiten
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Immer HTTPS
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Vorhandene Dateien und Ordner direkt ausliefern
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Alles andere an index.html
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Startseite nicht zwischenspeichern, damit Updates sofort sichtbar sind
+<FilesMatch "index\.html$">
+  Header set Cache-Control "no-cache"
+</FilesMatch>
