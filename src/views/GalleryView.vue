@@ -1,5 +1,5 @@
 <template>
-  <section class="page-hero"><div class="wrap"><span class="eyebrow light">EINBLICKE & ERINNERUNGEN</span><h1>Unsere <em>Galerie</em></h1><p>Eindrücke aus der koptisch-orthodoxen Tradition. Bilder aus unseren eigenen Gemeinden folgen.</p></div></section>
+  <section class="page-hero"><div class="wrap"><span class="eyebrow light">EINBLICKE & ERINNERUNGEN</span><h1>Unsere <em>Galerie</em></h1><p>Eindrücke aus der Koptisch-Orthodoxen Tradition. Bilder aus unseren eigenen Gemeinden folgen.</p></div></section>
   <section class="wrap section">
     <div v-if="loading" class="notice">Galerie wird geladen …</div>
     <div class="gallery-grid">
