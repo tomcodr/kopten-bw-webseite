@@ -87,7 +87,7 @@
             <div class="menu-contact">
               Wurmlinger Str. 49 · 70597 Stuttgart
               <a href="tel:+49711604252">0711 604252</a>
-              <a href="mailto:info@st-georg.com">info@st-georg.com</a>
+              <a href="mailto:info@kopten-bw.de">info@kopten-bw.de</a>
             </div>
           </aside>
         </div>
@@ -128,7 +128,7 @@
             70597 Stuttgart
           </p>
           <a href="tel:+49711604252">0711 604252</a>
-          <a href="mailto:info@st-georg.com">info@st-georg.com</a>
+          <a href="mailto:info@kopten-bw.de">info@kopten-bw.de</a>
         </div>
       </div>
 
