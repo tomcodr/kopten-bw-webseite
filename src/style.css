@@ -380,9 +380,6 @@ h2 em, h1 em { font-style: italic; font-weight: 400; color: inherit; }
 .contact-form textarea { resize: vertical; min-height: 140px; }
 .consent { display: flex !important; align-items: flex-start; gap: 12px; line-height: 1.6; font-weight: 400 !important; color: var(--muted) !important; font-size: 13px !important; }
 .consent input { margin-top: 3px; accent-color: var(--maroon); }
-.captcha-box { margin: 18px 0; }
-.captcha-box small { font-size: 12px; color: var(--muted); }
-.captcha-placeholder { background: var(--sand); border-left: 4px solid var(--gold); padding: 14px 16px; font-size: 13px; line-height: 1.7; color: var(--muted); margin: 18px 0; }
 .form-status { font-size: 14px; color: #1f6a3d; line-height: 1.7; }
 .form-status.error { color: #a1362d; }
 .privacy-note { font-size: 12px; line-height: 1.6; color: var(--muted); margin-top: 18px; }
@@ -565,3 +562,5 @@ h2 em, h1 em { font-style: italic; font-weight: 400; color: inherit; }
     grid-template-columns: 1fr;
   }
 }
+/* Kontaktformular: verstecktes Feld gegen Spam-Bots */
+.hp-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
