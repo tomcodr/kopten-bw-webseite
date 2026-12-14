@@ -3,8 +3,8 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-bg" aria-hidden="true">
-        <!-- Symbolbild: koptische Kirche in Ägypten, nicht unsere Gemeinde -->
-        <img src="/images/hero/hero-gemeinde.jpg" alt="" />
+        <!-- Eigenes Foto: Ikonostase in St. Georg, Stuttgart-Degerloch -->
+        <img src="/images/st-georg/ikonostase.jpg" alt="" />
       </div>
       <div class="hero-shade" aria-hidden="true"></div>
 
@@ -74,29 +74,29 @@
       </div>
     </section>
 
-    <!-- EINDRÜCKE (Symbolbilder – keine Fotos unserer Kirchen) -->
+    <!-- EINDRÜCKE: eigene Fotos von St. Georg + gekennzeichnetes Symbolbild aus Ägypten -->
     <section class="gallery-preview">
       <div class="wrap section">
         <div class="section-heading reveal">
           <div>
             <span class="eyebrow">Einblicke</span>
-            <h2>Die koptische <em>Tradition</em></h2>
-            <p class="muted">Symbolbilder aus einer koptischen Kirche in Ägypten.</p>
+            <h2>Unsere Kirche <em>St. Georg</em></h2>
+            <p class="muted">Fotos aus Stuttgart-Degerloch – ergänzt durch Symbolbilder aus Ägypten.</p>
           </div>
           <RouterLink class="text-link" to="/galerie">Zur Galerie →</RouterLink>
         </div>
         <div class="preview-grid reveal">
           <RouterLink class="preview-photo photo-one" to="/galerie">
-            <IconImage src="/images/churches/st-georg-interior.jpg" title="Kuppel mit Christus-Darstellung, koptische Kirche in Ägypten" ratio="4 / 3" />
-            <span>Kuppel</span>
+            <IconImage src="/images/st-georg/aussen.jpg" title="St. Georg in Stuttgart-Degerloch von außen" ratio="4 / 3" />
+            <span>St. Georg · Außen</span>
           </RouterLink>
           <RouterLink class="preview-photo photo-two" to="/galerie">
-            <IconImage src="/images/hero/hero-gemeinde.jpg" title="Ikonostase, koptische Kirche in Ägypten" ratio="4 / 3" />
-            <span>Ikonostase</span>
+            <IconImage src="/images/st-georg/kirchenschiff.jpg" title="Kirchenschiff von St. Georg in Stuttgart-Degerloch" ratio="4 / 3" />
+            <span>St. Georg · Kirchenschiff</span>
           </RouterLink>
           <RouterLink class="preview-photo photo-three" to="/galerie">
-            <IconImage src="/images/gallery/gemeindefest.jpg" title="Altarraum, koptische Kirche in Ägypten" ratio="4 / 3" />
-            <span>Altarraum</span>
+            <IconImage src="/images/churches/st-georg-interior.jpg" title="Kuppel mit Christus-Darstellung, koptische Kirche in Ägypten (Symbolbild)" ratio="4 / 3" />
+            <span>Kuppel · Symbolbild Ägypten</span>
           </RouterLink>
         </div>
       </div>

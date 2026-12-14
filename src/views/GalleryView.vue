@@ -1,5 +1,5 @@
 <template>
-  <section class="page-hero"><div class="wrap"><span class="eyebrow light">EINBLICKE & ERINNERUNGEN</span><h1>Unsere <em>Galerie</em></h1><p>Eindrücke aus der Koptisch-Orthodoxen Tradition. Bilder aus unseren eigenen Gemeinden folgen.</p></div></section>
+  <section class="page-hero"><div class="wrap"><span class="eyebrow light">EINBLICKE & ERINNERUNGEN</span><h1>Unsere <em>Galerie</em></h1><p>Eindrücke aus unserer Kirche St. Georg in Stuttgart-Degerloch und aus der Koptisch-Orthodoxen Tradition.</p></div></section>
   <section class="wrap section">
     <div v-if="loading" class="notice">Galerie wird geladen …</div>
     <div class="gallery-grid">
@@ -20,6 +20,13 @@ const images = ref([])
 const loading = ref(true)
 const placeholders = [
   // Nur Bilder, die wirklich unter public/images liegen. Neue Bilder hier ergänzen.
+  // Eigene Fotos: St. Georg, Stuttgart-Degerloch
+  { file: 'ikonostase.jpg', src: '/images/st-georg/ikonostase.jpg', ratio: '4 / 3', caption: 'Ikonostase mit der Ikone des heiligen Georg – St. Georg, Stuttgart-Degerloch' },
+  { file: 'kirchenschiff.jpg', src: '/images/st-georg/kirchenschiff.jpg', ratio: '4 / 3', caption: 'Kirchenschiff – St. Georg, Stuttgart-Degerloch' },
+  { file: 'aussen.jpg', src: '/images/st-georg/aussen.jpg', ratio: '4 / 3', caption: 'Unsere Kirche von außen – St. Georg, Stuttgart-Degerloch' },
+  { file: 'aussen-strasse.jpg', src: '/images/st-georg/aussen-strasse.jpg', ratio: '4 / 3', caption: 'Blick von der Wurmlinger Straße – St. Georg, Stuttgart-Degerloch' },
+  { file: 'regenbogen.jpg', src: '/images/st-georg/regenbogen.jpg', ratio: '4 / 3', caption: 'Regenbogen über St. Georg, Stuttgart-Degerloch' },
+  { file: 'regenbogen-2.jpg', src: '/images/st-georg/regenbogen-2.jpg', ratio: '4 / 3', caption: 'Regenbogen über dem Glockenturm – St. Georg, Stuttgart-Degerloch' },
   // Symbolbilder aus einer koptischen Kirche in Ägypten – NICHT als unsere Kirchen ausgeben.
   { file: 'st-georg-interior.jpg', src: '/images/churches/st-georg-interior.jpg', ratio: '4 / 3', caption: 'Kuppel – koptische Kirche in Ägypten (Symbolbild)' },
   { file: 'hero-gemeinde.jpg', src: '/images/hero/hero-gemeinde.jpg', ratio: '4 / 3', caption: 'Ikonostase – koptische Kirche in Ägypten (Symbolbild)' },
