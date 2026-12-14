@@ -3,10 +3,11 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-bg" aria-hidden="true">
-        <!-- Eigenes Foto: Ikonostase in St. Georg, Stuttgart-Degerloch -->
-        <img src="/images/st-georg/ikonostase.jpg" alt="" />
+        <!-- Symbolbild: Ikonostase einer koptischen Kirche in Ägypten, nicht unsere Gemeinde -->
+        <img src="/images/hero/hero-gemeinde.jpg" alt="" />
       </div>
       <div class="hero-shade" aria-hidden="true"></div>
+      <span class="hero-credit">Symbolbild: koptische Kirche in Ägypten</span>
 
       <div class="wrap hero-grid">
         <div class="hero-text">
