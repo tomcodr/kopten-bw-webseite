@@ -86,7 +86,7 @@
             </RouterLink>
             <div class="menu-contact">
               Wurmlinger Str. 49 · 70597 Stuttgart
-              <a href="tel:+49711604252">0711 604252</a>
+              <a href="tel:+4915117374791">Pater Johannes Ghali · +49 1511 7374791</a>
               <a href="mailto:info@kopten-bw.de">info@kopten-bw.de</a>
             </div>
           </aside>
@@ -127,7 +127,7 @@
             Wurmlinger Str. 49<br />
             70597 Stuttgart
           </p>
-          <a href="tel:+49711604252">0711 604252</a>
+          <a href="tel:+4915117374791">Pater Johannes Ghali · +49 1511 7374791</a>
           <a href="mailto:info@kopten-bw.de">info@kopten-bw.de</a>
         </div>
       </div>
