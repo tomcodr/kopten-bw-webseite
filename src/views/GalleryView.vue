@@ -1,5 +1,5 @@
 <template>
-  <section class="page-hero"><div class="wrap"><span class="eyebrow light">EINBLICKE & ERINNERUNGEN</span><h1>Unsere <em>Galerie</em></h1><p>Bilder aus unserem Gemeindeleben, unserer Tradition und unseren gemeinsamen Festen.</p></div></section>
+  <section class="page-hero"><div class="wrap"><span class="eyebrow light">EINBLICKE & ERINNERUNGEN</span><h1>Unsere <em>Galerie</em></h1><p>Eindrücke aus der koptisch-orthodoxen Tradition. Bilder aus unseren eigenen Gemeinden folgen.</p></div></section>
   <section class="wrap section">
     <div v-if="loading" class="notice">Galerie wird geladen …</div>
     <div class="gallery-grid">
@@ -20,9 +20,10 @@ const images = ref([])
 const loading = ref(true)
 const placeholders = [
   // Nur Bilder, die wirklich unter public/images liegen. Neue Bilder hier ergänzen.
-  { file: 'st-georg-interior.jpg', src: '/images/churches/st-georg-interior.jpg', ratio: '4 / 3', caption: 'Kirche St. Georg' },
-  { file: 'hero-gemeinde.jpg', src: '/images/hero/hero-gemeinde.jpg', ratio: '4 / 3', caption: 'Altarraum' },
-  { file: 'gemeindefest.jpg', src: '/images/gallery/gemeindefest.jpg', ratio: '4 / 3', caption: 'Gemeindefest' },
+  // Symbolbilder aus einer koptischen Kirche in Ägypten – NICHT als unsere Kirchen ausgeben.
+  { file: 'st-georg-interior.jpg', src: '/images/churches/st-georg-interior.jpg', ratio: '4 / 3', caption: 'Kuppel – koptische Kirche in Ägypten (Symbolbild)' },
+  { file: 'hero-gemeinde.jpg', src: '/images/hero/hero-gemeinde.jpg', ratio: '4 / 3', caption: 'Ikonostase – koptische Kirche in Ägypten (Symbolbild)' },
+  { file: 'gemeindefest.jpg', src: '/images/gallery/gemeindefest.jpg', ratio: '4 / 3', caption: 'Altarraum – koptische Kirche in Ägypten (Symbolbild)' },
 ]
 onMounted(async () => {
   try {

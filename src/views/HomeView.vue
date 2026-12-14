@@ -3,20 +3,21 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-bg" aria-hidden="true">
+        <!-- Symbolbild: koptische Kirche in Ägypten, nicht unsere Gemeinde -->
         <img src="/images/hero/hero-gemeinde.jpg" alt="" />
       </div>
       <div class="hero-shade" aria-hidden="true"></div>
 
       <div class="wrap hero-grid">
         <div class="hero-text">
-          <span class="eyebrow light">Koptisch-Orthodoxe Kirche</span>
-          <h1>Koptisch-Orthodoxe Kirche <em>Baden-Württemberg</em></h1>
+          <span class="eyebrow light">Herzlich willkommen</span>
+          <h1>Koptisch-Orthodoxe Kirche in <em>Baden-Württemberg</em></h1>
           <p class="hero-lead">
-            Gottesdienste und Informationen unserer Gemeinden in Stuttgart, Ulm und Tuttlingen.
-            Seien Sie herzlich willkommen.
+            Unsere Gemeinden in Stuttgart, Ulm und Tuttlingen feiern die Göttliche Liturgie –
+            jeder ist herzlich eingeladen.
           </p>
           <div class="hero-actions">
-            <RouterLink class="btn btn-gold" to="/veranstaltungen">Gottesdienstzeiten <span>→</span></RouterLink>
+            <a class="btn btn-gold" href="#gemeinden">Unsere Gemeinden <span>↓</span></a>
             <a class="text-link light-link" href="https://kopten.de/kalender.html" target="_blank" rel="noopener noreferrer">Koptischer Kalender ↗</a>
           </div>
         </div>
@@ -30,98 +31,33 @@
           <RouterLink class="text-link light-link" to="/veranstaltungen">Alle Termine →</RouterLink>
         </aside>
       </div>
-      <span class="scroll-hint" aria-hidden="true"></span>
     </section>
 
-    <!-- GOTTESDIENSTZEITEN -->
-    <section class="times-section">
-      <div class="wrap section reveal">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">Gottesdienstzeiten</span>
-            <h2>Wann wir <em>zusammenkommen</em></h2>
-          </div>
-          <p class="muted">Die Göttliche Liturgie feiern wir an drei Orten in Baden-Württemberg.</p>
-        </div>
-        <div class="times-list">
-          <article v-for="c in churches" :key="c.city" class="time-row">
-            <div class="time-day"><small>{{ c.rhythm }}</small><b>{{ c.day }}</b></div>
-            <div class="time-clock">09:30 <small>UHR</small></div>
-            <div class="time-church"><h3>{{ c.city }} · {{ c.saint }}</h3><p>{{ c.address }}</p></div>
-            <a class="text-link" target="_blank" rel="noopener noreferrer" :href="c.route">Route ↗</a>
-          </article>
-        </div>
-        <p class="schedule-note">Bitte beachten Sie mögliche Änderungen an Feiertagen. Aktuelle Termine finden Sie unter Gottesdienste &amp; Termine.</p>
-      </div>
-    </section>
-
-    <!-- GEMEINDEN -->
-    <section class="churches-section">
+    <!-- GEMEINDEN mit Gottesdienstzeiten und Adresse -->
+    <section id="gemeinden" class="churches-section">
       <div class="wrap section">
         <div class="section-heading reveal">
           <div>
-            <span class="eyebrow light">Unsere Gemeinden</span>
+            <span class="eyebrow">Unsere Gemeinden</span>
             <h2>Drei Orte, <em>ein Glaube</em></h2>
           </div>
-          <p class="muted">Jede Gemeinde ist einem Heiligen anvertraut – dessen Ikone Sie hier sehen.</p>
+          <p class="muted">Jede Gemeinde ist einem Heiligen anvertraut. Die Liturgie beginnt jeweils um 09:30 Uhr.</p>
         </div>
         <div class="church-grid">
           <article v-for="(c, i) in churches" :key="c.city" class="church-card reveal">
             <div class="church-visual">
-              <span class="church-num">0{{ i + 1 }}</span>
+              <span class="church-num">{{ i + 1 }}</span>
               <IconImage :src="c.icon" :title="`Ikone · ${c.saint}`" ratio="3 / 5" />
             </div>
             <div class="church-body">
-              <span class="church-name">Koptisch-Orthodoxe Gemeinde</span>
               <h3>{{ c.city }}</h3>
               <p class="church-saint">{{ c.saint }}</p>
-              <div class="church-meta"><b>{{ c.day }} · 09:30 Uhr</b>{{ c.address }}</div>
+              <div class="church-meta"><b>{{ c.when }} · 09:30 Uhr</b>{{ c.address }}</div>
               <a class="text-link church-route" target="_blank" rel="noopener noreferrer" :href="c.route">Route planen ↗</a>
             </div>
           </article>
         </div>
-      </div>
-    </section>
-
-    <!-- KARTE (erst nach Klick laden – datenschutzfreundlich) -->
-    <section class="map-section">
-      <div class="wrap section reveal">
-        <div class="map-layout">
-          <div>
-            <span class="eyebrow">Standorte</span>
-            <h2 class="map-title">So finden Sie <em>zu uns</em></h2>
-            <div class="map-tabs">
-              <button
-                v-for="(c, i) in churches"
-                :key="c.city"
-                type="button"
-                class="map-tab"
-                :class="{ active: activeMap === i }"
-                @click="activeMap = i"
-              >
-                <b>{{ c.city }} · {{ c.saint }}</b>
-                <span>{{ c.address }}</span>
-              </button>
-            </div>
-            <a class="text-link" target="_blank" rel="noopener noreferrer" :href="churches[activeMap].route">In Google Maps öffnen ↗</a>
-          </div>
-          <div class="map-frame">
-            <iframe
-              v-if="mapLoaded"
-              :key="activeMap"
-              :src="mapSrc"
-              title="Karte"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen
-            ></iframe>
-            <div v-else class="map-consent">
-              <span class="pin" aria-hidden="true">⌖</span>
-              <p>Beim Laden der Karte werden Daten an Google übertragen. Möchten Sie die Karte anzeigen?</p>
-              <button type="button" class="btn btn-dark" @click="mapLoaded = true">Karte laden</button>
-            </div>
-          </div>
-        </div>
+        <p class="churches-note reveal">An Feiertagen kann sich die Zeit ändern – aktuelle Termine unter <RouterLink to="/veranstaltungen">Gottesdienste</RouterLink>.</p>
       </div>
     </section>
 
@@ -134,28 +70,29 @@
       </div>
     </section>
 
-    <!-- GALERIE -->
+    <!-- EINDRÜCKE (Symbolbilder – keine Fotos unserer Kirchen) -->
     <section class="gallery-preview">
       <div class="wrap section">
         <div class="section-heading reveal">
           <div>
             <span class="eyebrow">Einblicke</span>
-            <h2>Unser Gemeindeleben <em>in Bildern</em></h2>
+            <h2>Die koptische <em>Tradition</em></h2>
+            <p class="muted">Symbolbilder aus einer koptischen Kirche in Ägypten.</p>
           </div>
-          <RouterLink class="text-link" to="/galerie">Alle Bilder ansehen →</RouterLink>
+          <RouterLink class="text-link" to="/galerie">Zur Galerie →</RouterLink>
         </div>
         <div class="preview-grid reveal">
           <RouterLink class="preview-photo photo-one" to="/galerie">
-            <IconImage src="/images/churches/st-georg-interior.jpg" title="Kircheninnenraum" ratio="4 / 3" />
-            <span>Unsere Kirchen</span>
+            <IconImage src="/images/churches/st-georg-interior.jpg" title="Kuppel mit Christus-Darstellung, koptische Kirche in Ägypten" ratio="4 / 3" />
+            <span>Kuppel</span>
           </RouterLink>
           <RouterLink class="preview-photo photo-two" to="/galerie">
-            <IconImage src="/images/hero/hero-gemeinde.jpg" title="Altarraum" ratio="4 / 3" />
-            <span>Glaube &amp; Tradition</span>
+            <IconImage src="/images/hero/hero-gemeinde.jpg" title="Ikonostase, koptische Kirche in Ägypten" ratio="4 / 3" />
+            <span>Ikonostase</span>
           </RouterLink>
           <RouterLink class="preview-photo photo-three" to="/galerie">
-            <IconImage src="/images/gallery/gemeindefest.jpg" title="Gemeindefest" ratio="4 / 3" />
-            <span>Gemeinschaft erleben</span>
+            <IconImage src="/images/gallery/gemeindefest.jpg" title="Altarraum, koptische Kirche in Ägypten" ratio="4 / 3" />
+            <span>Altarraum</span>
           </RouterLink>
         </div>
       </div>
@@ -166,7 +103,7 @@
       <div class="wrap cta-inner">
         <div>
           <h2>Besuchen Sie uns – <em>Sie sind willkommen.</em></h2>
-          <p>Haben Sie Fragen zu den Gottesdiensten oder möchten Sie uns kennenlernen? Wir helfen Ihnen gerne weiter.</p>
+          <p>Fragen zu den Gottesdiensten oder zur Gemeinde? Wir helfen Ihnen gerne weiter.</p>
         </div>
         <RouterLink class="btn btn-dark" to="/kontakt">Kontakt aufnehmen →</RouterLink>
       </div>
@@ -175,28 +112,28 @@
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import IconImage from '../components/IconImage.vue'
 import { useScrollReveal } from '../composables/useScrollReveal'
 useScrollReveal()
 
 const churches = [
   {
-    city: 'Stuttgart', saint: 'St. Georg', rhythm: 'Jede Woche', day: 'Sonntag',
+    city: 'Stuttgart', saint: 'St. Georg', when: 'Jeden Sonntag',
     address: 'Wurmlinger Str. 49, 70597 Stuttgart',
     icon: '/images/icons/st-georg.jpg',
     route: 'https://maps.google.com/?q=Wurmlinger+Strasse+49+70597+Stuttgart',
     matches: (d) => d.getDay() === 0,
   },
   {
-    city: 'Ulm', saint: 'St. Michael · Kreuzkirche', rhythm: 'Monatlich', day: '4. Samstag',
+    city: 'Ulm', saint: 'St. Michael · Kreuzkirche', when: 'Jeden 4. Samstag im Monat',
     address: 'Abt-Ulrich-Str. 2, 89079 Ulm',
     icon: '/images/icons/st-michael-ulm.jpg',
     route: 'https://maps.google.com/?q=Abt-Ulrich-Str+2+Ulm',
     matches: (d) => d.getDay() === 6 && Math.ceil(d.getDate() / 7) === 4,
   },
   {
-    city: 'Tuttlingen', saint: 'St. Mina und Abraam', rhythm: 'Monatlich', day: '2. Samstag',
+    city: 'Tuttlingen', saint: 'St. Mina und Abraam', when: 'Jeden 2. Samstag im Monat',
     address: 'Kolonie Str. 21, 78532 Tuttlingen',
     icon: '/images/icons/st-mina-abraam-tuttlingen.jpg',
     route: 'https://maps.google.com/?q=Kolonie+Strasse+21+Tuttlingen',
@@ -226,11 +163,5 @@ const nextServices = computed(() =>
       month: n.date.toLocaleDateString('de-DE', { month: 'short' }).replace('.', ''),
       weekday: n.date.toLocaleDateString('de-DE', { weekday: 'long' }),
     }))
-)
-
-const activeMap = ref(0)
-const mapLoaded = ref(false)
-const mapSrc = computed(
-  () => `https://maps.google.com/maps?q=${encodeURIComponent(churches[activeMap.value].address)}&z=15&output=embed`
 )
 </script>
